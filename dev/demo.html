@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../css/page.css">
 <style>
   body { margin: 0; background: #FFF5E4; }
-  .demo-nav { display: flex; gap: 16px; padding: 14px 20px; background: #FFE3E1; font: 500 15px 'DM Sans', sans-serif; }
+  .demo-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 20px; background: #FFE3E1; font: 500 15px 'DM Sans', sans-serif; }
   .demo-nav a { color: #4A2B2B; }
   #enter { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #FFF5E4; }
   #enter button { padding: 16px 28px; border: 2px solid #4A2B2B; border-radius: 999px; background: #FF9494; color: #fff; font: 400 28px 'Oswald', sans-serif; cursor: pointer; }
@@ -18,7 +18,9 @@
 </head>
 <body>
 <div id="enter"><button type="button" id="go">Ketuk untuk masuk</button></div>
-<nav class="demo-nav"><a href="#/anggota/rani">Member (file + kaset)</a><a href="#/unit/acara">Unit (YouTube + Spotify)</a></nav>
+<nav class="demo-nav"><a href="#/anggota/rani">Member (file + kaset)</a><a href="#/unit/acara">Unit publik (YouTube + Spotify)</a>
+  <label>Endpoint <select id="ep"><option value="">kosong</option><option value="https://demo.invalid/ok">stub sukses</option><option value="https://demo.invalid/fail">stub gagal</option></select></label>
+  <label><input type="checkbox" id="slot"> Mode kartu (#player-slot)</label></nav>
 <main id="app"></main>
 
 <script src="../js/media.js"></script>
@@ -47,7 +49,7 @@
       video: { type: 'youtube', src: 'jNQXAC9IVRw' },
       audio: { type: 'spotify', src: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT' },  // ganti dengan lagu sungguhan
       music: { type: 'youtube', src: 'jNQXAC9IVRw' } },
-    'anggota/rani': { slug: 'rani', kind: 'member', name: 'Rani Putri', role: 'Sekretaris',
+    'anggota/rani': { slug: 'rani', kind: 'member', name: 'Rani Putri', role: 'Sekretaris', locked: true,
       heading: 'Untuk teman seperjalanan',
       body: 'Rani, catatan rapatmu selalu lebih rapi dari ingatan kami semua. Tanpa kamu, separuh keputusan kita sudah lupa entah ke mana.\n\nTerima kasih sudah sabar menagih laporan, sabar mendengar alasan, dan tetap tertawa di akhir hari.\nSemoga langkah berikutnya seringan tawamu.\n\nJangan hilang ya, kabari kalau sempat.',
       photos: [{ src: ph('#FFD1D1', 'Rapat'), caption: 'Rapat yang berakhir tawa' }, { src: ph('#FFE3E1', 'Makan'), caption: 'Makan bareng setelah acara' },
@@ -61,11 +63,22 @@
   function route() {
     const key = location.hash.replace(/^#\//, '') || 'anggota/rani';
     const page = PAGES[key] || PAGES['anggota/rani'];
-    app.replaceChildren(window.renderPage(page));
+    app.replaceChildren(window.renderPage(page, { feedbackEndpoint: document.getElementById('ep').value }));
+    if (document.getElementById('slot').checked) {
+      const s = document.createElement('div');
+      s.id = 'player-slot'; s.style.cssText = 'max-width:1080px;margin:20px auto 0;padding:0 clamp(16px,4vw,40px);box-sizing:border-box';
+      app.prepend(s);
+    }
     Player.setTrack(page.music);
     scrollTo(0, 0);
   }
+  // stub endpoint: tidak ada jaringan sungguhan
+  const realFetch = window.fetch.bind(window);
+  window.fetch = (u, o) => /demo\.invalid\/ok/.test(u) ? new Promise(r => setTimeout(r, 800))
+    : /demo\.invalid\/fail/.test(u) ? new Promise((_, j) => setTimeout(() => j(new Error('stub')), 800)) : realFetch(u, o);
   addEventListener('hashchange', route);
+  document.getElementById('ep').addEventListener('change', route);
+  document.getElementById('slot').addEventListener('change', route);
   route();
   document.getElementById('go').addEventListener('click', () => {
     Player.unlock();                       // di dalam ketukan: aman dari kebijakan autoplay

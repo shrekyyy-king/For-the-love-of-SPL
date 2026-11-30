@@ -19,7 +19,7 @@
   --text-body: 18px;
   --lh-body: 1.7;
 
-  --rail: 52px;
+  --rail: 0px;
   --flyout: min(78vw, 260px);
   --radius-sm: 6px;
   --radius: 14px;
@@ -29,7 +29,7 @@
 }
 
 @media (min-width: 720px) {
-  :root { --rail: 92px; }
+  :root { --rail: 288px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }

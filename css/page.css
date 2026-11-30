@@ -156,7 +156,7 @@ body.lb-open { overflow: hidden; }
 .player.is-spotify .pl-embed { display: block; }
 .pl-yt { position: fixed; left: -300px; top: 0; width: 200px; height: 200px; pointer-events: none; }
 @media (max-width: 600px) {
-  .player { left: calc(var(--rail, 0px) + 12px); right: 12px; max-width: none; align-items: stretch; }
+  .player { left: 12px; right: 12px; max-width: none; align-items: stretch; }
   .pl-info { flex: 1; max-width: none; }
 }
 
@@ -183,3 +183,60 @@ body.lb-open { overflow: hidden; }
   .page > *, .cassette.playing .reel, .pl-disc, .player.nudge .pl-toggle { animation: none; }
   .polaroid, .player, .pl-btn, .cs-play { transition: none; }
 }
+
+/* ---------- feedback: kartu catatan tempel ---------- */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fb { display: flex; justify-content: center; margin-top: clamp(44px, 7vw, 88px); }
+.fb-card {
+  position: relative; width: min(100%, 560px); margin-top: 14px; padding: 26px clamp(18px, 4vw, 28px) 26px;
+  background: var(--pg-line); color: var(--pg-ink); font-family: var(--pg-body); transform: rotate(-1deg);
+  box-shadow: 3px 6px 16px rgba(74, 43, 43, .18); background-image: linear-gradient(135deg, transparent 94%, rgba(74, 43, 43, .1) 94%);
+}
+.fb-title { margin: 0 0 14px; font: 400 clamp(28px, 5vw, 36px)/1.1 var(--pg-display); letter-spacing: .01em; }
+.fb-note { margin: 0; font-size: 16px; line-height: 1.6; }
+.fb-form { display: grid; gap: 12px; }
+.fb-input {
+  width: 100%; box-sizing: border-box; padding: 11px 13px; background: var(--pg-paper); color: var(--pg-ink);
+  border: 2px solid var(--pg-ink); border-radius: 8px; font: 400 16px/1.5 var(--pg-body);
+}
+.fb-msg { min-height: 130px; resize: vertical; }
+.fb-input:focus-visible, .fb-send:focus-visible, .fb-react input:focus-visible + .fb-emoji { outline: 3px solid var(--pg-accent); outline-offset: 2px; }
+.fb-row { display: flex; justify-content: flex-end; margin-top: -6px; }
+.fb-count { font-size: 13px; font-variant-numeric: tabular-nums; }
+.fb-count.warn { color: #8E2A2A; font-weight: 500; }
+.fb-react { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 0; border: 0; }
+.fb-react legend { float: left; margin: 0 6px 0 0; padding: 0; font-size: 15px; }
+.fb-react label { position: relative; cursor: pointer; }
+.fb-react input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.fb-emoji {
+  display: grid; place-items: center; width: 52px; height: 52px; font-size: 26px; background: var(--pg-paper);
+  border: 2px solid var(--pg-ink); border-radius: 50%; transition: transform .2s, background .2s;
+}
+.fb-react input:checked + .fb-emoji { background: var(--pg-accent); transform: scale(1.12); }
+.fb-react label:hover .fb-emoji { transform: scale(1.08); }
+.fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb-status { min-height: 1.5em; margin: 0; font-size: 15px; line-height: 1.5; }
+.fb-status[data-kind="err"] { color: #8E2A2A; font-weight: 500; }
+.fb-send {
+  justify-self: start; padding: 11px 28px; border: 2px solid var(--pg-ink); border-radius: 999px; cursor: pointer;
+  background: var(--pg-accent); color: #fff; font: 400 22px/1.1 var(--pg-display); letter-spacing: .04em; transition: transform .2s;
+}
+.fb-send:hover:not(:disabled) { transform: scale(1.05); }
+.fb-send:disabled { opacity: .6; cursor: not-allowed; }
+.fb-thanks p { margin: 0 0 14px; font: 400 clamp(24px, 4.5vw, 30px)/1.2 var(--pg-display); }
+.fb-thanks[hidden], .fb-form[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .fb-emoji, .fb-send { transition: none; } }
+
+/* ---------- mini-player sebagai kartu di #player-slot ---------- */
+.player.player--card { position: static; width: 100%; max-width: none; align-items: stretch; transform: none; transition: none; }
+.player--card.is-hidden { display: none; }
+.player--card .pl-bar {
+  gap: 16px; padding: 16px; border-radius: 18px; background: var(--pg-card);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 6px 6px 0 var(--pg-line); transform: rotate(-.8deg);
+}
+.player--card .pl-disc { width: 68px; height: 68px; }
+.player--card .pl-info { flex: 1; max-width: none; }
+.player--card .pl-title { font-size: 22px; white-space: normal; }
+.player--card .pl-sub { font-size: 13px; }
+.player--card .pl-btn { width: 46px; height: 46px; }
+.player--card .pl-embed { order: 2; width: 100%; }

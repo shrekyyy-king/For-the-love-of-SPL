@@ -11,7 +11,7 @@
     vol: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
     mute: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>'
   };
-  const S = { key: null, eng: null, want: false, unlocked: false, muted: false, playing: false, held: false, t: 0 };
+  const S = { key: null, type: '', last: null, eng: null, want: false, unlocked: false, muted: false, playing: false, held: false, t: 0 };
   let root, tgl, mut, ttl, sub, ytBox, spBox;
 
   /* ---------- engine ---------- */
@@ -106,10 +106,23 @@
     sub = h('span', { class: 'pl-sub' });
     root = h('aside', { class: 'player is-hidden', 'aria-label': 'Pemutar musik' },
       spBox,
-      h('div', { class: 'pl-bar' }, h('span', { class: 'pl-disc', 'aria-hidden': 'true' }), h('span', { class: 'pl-info' }, ttl, sub), tgl, mut),
-      ytBox);
-    document.body.append(root);
-    paint();
+      h('div', { class: 'pl-bar' }, h('span', { class: 'pl-disc', 'aria-hidden': 'true' }), h('span', { class: 'pl-info' }, ttl, sub), tgl, mut));
+    document.body.append(ytBox); // di luar root agar iframe YouTube tidak dimuat ulang saat root pindah
+    mount(); paint();
+    let raf = 0;
+    new MutationObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mount); }).observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Ada #player-slot -> tampil sebagai kartu di slot; tidak ada -> melayang di body.
+  function mount() {
+    if (!root) return;
+    const slot = document.getElementById('player-slot'), to = slot || document.body;
+    if (root.parentNode !== to) {
+      const wasSpotify = S.type === 'spotify';
+      to.append(root); // memindah iframe memuatnya ulang: Spotify dibuat ulang (mulai dari awal)
+      if (wasSpotify && S.last) { S.key = null; setTrack(S.last); }
+    }
+    root.classList.toggle('player--card', !!slot);
   }
 
   /* ---------- kontrol ---------- */
@@ -139,12 +152,14 @@
     if (key === S.key) return; // lagu sama: jangan diulang dari awal
     S.eng && S.eng.destroy();
     setPlaying(false);
-    S.key = key;
+    S.key = key; S.type = m.type; S.last = m;
     S.eng = ({ file: fileEngine, youtube: ytEngine, spotify: spEngine }[m.type] || fileEngine)(m.src);
     S.eng.mute(S.muted);
-    ttl.textContent = m.type === 'file'
-      ? decodeURIComponent(m.src.split('/').pop().replace(/\.[a-z0-9]+$/i, '')).replace(/[-_]+/g, ' ') || 'Musik latar'
-      : 'Musik latar';
+    let name = '';
+    if (m.type === 'file' && !/^(blob|data):/i.test(m.src)) { // nama file; blob/.enc tidak punya nama berarti
+      try { name = decodeURIComponent(m.src.split('/').pop().replace(/\.[a-z0-9]+$/i, '')).replace(/[-_]+/g, ' '); } catch (e) { /* abaikan */ }
+    }
+    ttl.textContent = name || 'Musik latar';
     sub.textContent = LABEL[m.type] || '';
     root.classList.toggle('is-spotify', m.type === 'spotify');
     if (S.unlocked) { root.classList.remove('is-hidden'); if (S.want) play(); }
@@ -155,7 +170,7 @@
   }
 
   window.Player = {
-    init: build, setTrack, unlock, toggle, toggleMute, hold,
+    init: build, mount, setTrack, unlock, toggle, toggleMute, hold,
     pause() { S.want = false; S.eng && S.eng.pause(); },
     get playing() { return S.playing; }
   };

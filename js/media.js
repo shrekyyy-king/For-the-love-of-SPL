@@ -27,6 +27,8 @@
   const fmt = s => (isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
   const hold = on => window.Player && window.Player.hold(on); // jeda musik latar saat video/pesan suara jalan
   const tape = () => h('span', { class: 'tape', 'aria-hidden': 'true' });
+  // src boleh blob:, data: (gambar/audio/video), http(s), atau path relatif; skema skrip ditolak
+  const safe = s => (s && !/^\s*(javascript|vbscript|data:text)/i.test(s) ? s : '');
 
   /* ---------- lightbox ---------- */
   let LB;
@@ -41,7 +43,7 @@
       h('button', { class: 'lb-nav lb-next', type: 'button', 'aria-label': 'Foto berikutnya', onclick: () => go(1) }, '›'));
     function show() {
       const p = items[i];
-      img.src = p.src; img.alt = p.caption || 'Foto kenangan'; cap.textContent = p.caption || '';
+      img.src = safe(p.src); img.alt = p.caption || 'Foto kenangan'; cap.textContent = p.caption || '';
       el.classList.toggle('single', items.length < 2);
     }
     function go(d) { i = (i + d + items.length) % items.length; show(); }
@@ -73,7 +75,7 @@
     return h('figure', { class: 'polaroid', style: `--tilt:${TILT[i % TILT.length]}deg` },
       tape(),
       h('button', { class: 'polaroid-btn', type: 'button', 'aria-label': 'Perbesar foto', onclick: () => open(i) },
-        h('img', { src: p.src, alt: p.caption || 'Foto kenangan', loading: 'lazy', decoding: 'async' })),
+        h('img', { src: safe(p.src), alt: p.caption || 'Foto kenangan', loading: 'lazy', decoding: 'async' })),
       p.caption ? h('figcaption', {}, p.caption) : null);
   }
 
@@ -89,7 +91,7 @@
         allow: 'accelerometer; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true
       });
     } else {
-      inner = h('video', { src: v.src, controls: true, playsinline: true, preload: 'metadata' });
+      inner = h('video', { src: safe(v.src), controls: true, playsinline: true, preload: 'metadata' });
       inner.addEventListener('play', () => hold(true));
       ['pause', 'ended'].forEach(ev => inner.addEventListener(ev, () => hold(false)));
     }
@@ -113,7 +115,7 @@
       }
       return h('div', { class: 'cassette cassette--embed' }, h('p', { class: 'cs-title' }, 'Pesan suara'), embed);
     }
-    const el = h('audio', { src: a.src, preload: 'metadata' });
+    const el = h('audio', { src: safe(a.src), preload: 'metadata' });
     const btn = h('button', { class: 'cs-play', type: 'button' });
     const bar = h('input', { class: 'cs-seek', type: 'range', min: 0, max: 100, value: 0, step: 0.1, 'aria-label': 'Posisi audio' });
     const time = h('span', { class: 'cs-time' }, '0:00');
@@ -132,10 +134,81 @@
     btn.addEventListener('click', () => (el.paused ? el.play() : el.pause()));
     el.addEventListener('play', () => { paint(true); hold(true); });
     ['pause', 'ended'].forEach(ev => el.addEventListener(ev, () => { paint(false); hold(false); }));
-    el.addEventListener('timeupdate', () => { bar.value = el.duration ? (el.currentTime / el.duration) * 100 : 0; time.textContent = fmt(el.currentTime); });
+    el.addEventListener('timeupdate', () => { bar.value = isFinite(el.duration) && el.duration ? (el.currentTime / el.duration) * 100 : 0; time.textContent = fmt(el.currentTime); });
     el.addEventListener('loadedmetadata', () => { time.textContent = fmt(el.duration); });
-    bar.addEventListener('input', () => { if (el.duration) el.currentTime = (bar.value / 100) * el.duration; });
+    bar.addEventListener('input', () => { if (isFinite(el.duration) && el.duration) el.currentTime = (bar.value / 100) * el.duration; });
     return card;
+  }
+
+  /* ---------- feedback (halaman terkunci) ----------
+     Teks/nama/pesan hanya hidup di DOM & body request. Tidak ditulis ke storage atau log.
+     Satu-satunya yang disimpan: cap waktu kirim terakhir (sessionStorage) untuk jeda 30 detik. */
+  let SITE = {};
+  const REACTIONS = [['❤️', 'Suka'], ['🥹', 'Terharu'], ['😂', 'Lucu']];
+  const COOLDOWN = 30000, MAX = 1000;
+  const lastSent = () => { try { return +sessionStorage.getItem('fb:last') || 0; } catch (e) { return 0; } };
+  const markSent = () => { try { sessionStorage.setItem('fb:last', String(Date.now())); } catch (e) { /* abaikan */ } };
+
+  function feedback(page, site) {
+    const ep = String(((site && site.site) || site || SITE).feedbackEndpoint || '').trim();
+    const wrap = h('section', { class: 'fb', 'aria-labelledby': 'fb-t' });
+    if (!/^https:\/\//i.test(ep)) {
+      wrap.append(h('div', { class: 'fb-card fb-off' }, tape(),
+        h('h2', { class: 'fb-title', id: 'fb-t' }, 'Kotak catatan'),
+        h('p', { class: 'fb-note' }, 'Belum diaktifkan. Kotak catatan muncul di sini setelah pemilik situs mengaktifkannya.')));
+      return wrap;
+    }
+    const name = h('input', { class: 'fb-input', type: 'text', maxlength: 60, autocomplete: 'off', placeholder: 'Nama (boleh dikosongkan)', 'aria-label': 'Nama (opsional)' });
+    const msg = h('textarea', { class: 'fb-input fb-msg', maxlength: MAX, rows: 5, placeholder: 'Tulis catatanmu di sini', 'aria-label': 'Pesan' });
+    const count = h('span', { class: 'fb-count' }, `0/${MAX}`);
+    const hp = h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off' });
+    const status = h('p', { class: 'fb-status', role: 'status', 'aria-live': 'polite' });
+    const send = h('button', { class: 'fb-send', type: 'submit' }, 'Kirim');
+    const react = h('fieldset', { class: 'fb-react' }, h('legend', {}, 'Reaksimu'),
+      REACTIONS.map(([e, t]) => h('label', { title: t }, h('input', { type: 'radio', name: 'fb-r', value: e }), h('span', { class: 'fb-emoji', 'aria-hidden': 'true' }, e), h('span', { class: 'sr' }, t))));
+    const form = h('form', { class: 'fb-form', novalidate: true },
+      name, msg, h('div', { class: 'fb-row' }, count), react,
+      h('div', { class: 'fb-hp', 'aria-hidden': 'true' }, hp), status, send);
+    const again = h('button', { class: 'fb-send fb-again', type: 'button' }, 'Tulis catatan lain');
+    const thanks = h('div', { class: 'fb-thanks', hidden: true }, h('p', {}, 'Terima kasih. Catatanmu sudah sampai.'), again);
+
+    const say = (t, kind) => { status.textContent = t; status.dataset.kind = kind || ''; };
+    msg.addEventListener('input', () => { count.textContent = `${msg.value.length}/${MAX}`; count.classList.toggle('warn', msg.value.length > 900); });
+    let timer = 0;
+    const tick = () => {
+      const left = Math.ceil((COOLDOWN - (Date.now() - lastSent())) / 1000);
+      if (left > 0 && wrap.isConnected) { again.disabled = true; again.textContent = `Tulis lagi dalam ${left} detik`; timer = setTimeout(tick, 1000); }
+      else { again.disabled = false; again.textContent = 'Tulis catatan lain'; }
+    };
+    const done = () => {
+      form.reset(); count.textContent = `0/${MAX}`; count.classList.remove('warn'); say('');
+      send.disabled = false; form.hidden = true; thanks.hidden = false; clearTimeout(timer); tick();
+    };
+    again.addEventListener('click', () => { thanks.hidden = true; form.hidden = false; msg.focus(); });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const message = msg.value.trim().slice(0, MAX);
+      const reaction = (form.querySelector('input[name="fb-r"]:checked') || {}).value || '';
+      if (!message && !reaction) return say('Tulis pesan atau pilih satu reaksi dulu.', 'err');
+      const wait = COOLDOWN - (Date.now() - lastSent());
+      if (wait > 0) return say(`Tunggu ${Math.ceil(wait / 1000)} detik sebelum mengirim lagi.`, 'err');
+      if (hp.value) return done(); // bot: pura-pura berhasil, tidak dikirim
+      send.disabled = true; say('Mengirim…', 'busy');
+      const ac = new AbortController(), t = setTimeout(() => ac.abort(), 15000);
+      try {
+        await fetch(ep, {
+          method: 'POST', mode: 'no-cors', signal: ac.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ slug: page.slug || '', kind: page.kind || '', name: name.value.trim().slice(0, 60), message, reaction, ts: new Date().toISOString(), hp: '' })
+        });
+        markSent(); done();
+      } catch (err) {
+        say('Gagal mengirim. Periksa koneksi lalu coba lagi. Tulisanmu masih ada.', 'err'); send.disabled = false;
+      } finally { clearTimeout(t); }
+    });
+
+    wrap.append(h('div', { class: 'fb-card' }, tape(), h('h2', { class: 'fb-title', id: 'fb-t' }, 'Tinggalkan catatan'), form, thanks));
+    return wrap;
   }
 
   /* ---------- halaman ---------- */
@@ -143,7 +216,7 @@
     String(text || '').split(/\n{2,}/).filter(t => t.trim())
       .map(t => h('p', {}, t.split('\n').flatMap((l, i) => (i ? [h('br'), l] : [l]))));
 
-  function renderPage(page) {
+  function renderPage(page, site) {
     const photos = page.photos || [];
     const open = n => lightbox().open(photos, n);
     const pol = n => (photos[n] ? polaroid(photos[n], n, open) : null);
@@ -162,9 +235,10 @@
       head,
       h('div', { class: 'pg-grid' + (side.length ? '' : ' pg-grid--solo') },
         letter, side.length ? h('aside', { class: 'pg-side' }, side) : null),
-      more.length ? h('div', { class: 'pg-more' }, more) : null);
+      more.length ? h('div', { class: 'pg-more' }, more) : null,
+      page.locked || page.crypto ? feedback(page, site) : null);
   }
 
   window.renderPage = renderPage;
-  window.Media = { renderPage, photo: polaroid, video, audio, lightbox, util: { h, ytId, spotify } };
+  window.Media = { renderPage, feedback, setSite(x) { SITE = x || {}; }, photo: polaroid, video, audio, lightbox, util: { h, ytId, spotify } };
 })();
