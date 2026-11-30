@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Pesan Perpisahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Cubao Narrow";src:url(fonts/CubaoNarrow.woff2) format("woff2");font-display:swap}
+:root{--bg:#FFF5E4;--card:#FFE3E1;--line:#FFD1D1;--accent:#FF9494;--ink:#4A2B2B;--display:"Cubao Narrow","Oswald",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",sans-serif}
+h1,h2,h3,.tab{font-family:var(--display);font-weight:500;letter-spacing:.02em}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{margin:0;font-size:1.6rem}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.card:nth-of-type(odd){transform:rotate(-.25deg)}.card:nth-of-type(even){transform:rotate(.2deg)}
+label{display:block;font-weight:500;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff9f0;border:2px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{min-height:200px;line-height:1.6;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:inherit;font-weight:500;cursor:pointer;color:var(--ink);background:var(--line);border:2px solid var(--accent);border-radius:999px;padding:8px 16px;transition:transform .15s,background .15s}
+button:hover{background:var(--accent);transform:translateY(-1px)}
+button.primary{background:var(--accent)}button.primary:hover{background:var(--ink);color:var(--bg)}
+button.small{padding:3px 10px;font-size:.85rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.tab{white-space:nowrap;font-size:1.05rem;padding:6px 14px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr;align-items:start}.pv{position:sticky;top:72px}}
+.ph{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;margin:8px 0}
+.ph img{width:72px;height:72px;object-fit:cover;border-radius:6px;border:3px solid #fff;box-shadow:0 2px 6px #4a2b2b22}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.warn{font-size:.88rem;background:#fff9f0;border-left:4px solid var(--accent);padding:6px 10px;margin:6px 0;border-radius:4px}
+.hint{font-size:.85rem;opacity:.75}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}
+.pv h2{font-size:2rem;margin:.2em 0}
+.pv .msg{font-size:18px;line-height:1.7;white-space:pre-wrap}
+.pv .pol{display:inline-block;background:#fff;padding:8px 8px 4px;margin:8px;box-shadow:0 3px 10px #4a2b2b22;width:calc(50% - 20px);vertical-align:top}
+.pv .pol:nth-child(odd){transform:rotate(-2deg)}.pv .pol:nth-child(even){transform:rotate(1.5deg)}
+.pv .pol img{width:100%;display:block}.pv .pol small{display:block;padding:4px 0;text-align:center}
+.pv iframe,.pv video{width:100%;border:6px solid #fff;border-radius:6px;aspect-ratio:16/9;background:#000}
+.pv audio{width:100%}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Panel admin</h1><div class="row"><span id="stat" class="hint"></span><button id="save" class="primary" hidden>Simpan ke GitHub</button></div></header>
+<main>
+<section id="setup" class="card" hidden>
+<h2>Sambungkan ke GitHub</h2>
+<label for="repo">Repo (pemilik/nama)</label><input id="repo" placeholder="budi/pesan-perpisahan">
+<label for="branch">Branch</label><input id="branch" value="main">
+<label for="token">Token (fine-grained, akses Contents: Read and write)</label><input id="token" type="password" autocomplete="off">
+<p class="hint">Token hanya disimpan di browser ini, tidak ikut ke repo.</p>
+<div class="row"><button id="connect" class="primary">Sambungkan</button></div>
+</section>
+<section id="editor" hidden>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<div class="grid"><div id="form"></div><aside class="card pv" id="pv"><h3>Pratinjau</h3><div id="pvc"></div></aside></div>
+<p><button id="logout" class="small">Keluar &amp; hapus token</button></p>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script src="js/admin.js"></script>
+</body></html>

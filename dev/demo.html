@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo page.css, media.js, player.js</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/page.css">
+<style>
+  body { margin: 0; background: #FFF5E4; }
+  .demo-nav { display: flex; gap: 16px; padding: 14px 20px; background: #FFE3E1; font: 500 15px 'DM Sans', sans-serif; }
+  .demo-nav a { color: #4A2B2B; }
+  #enter { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #FFF5E4; }
+  #enter button { padding: 16px 28px; border: 2px solid #4A2B2B; border-radius: 999px; background: #FF9494; color: #fff; font: 400 28px 'Oswald', sans-serif; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="enter"><button type="button" id="go">Ketuk untuk masuk</button></div>
+<nav class="demo-nav"><a href="#/anggota/rani">Member (file + kaset)</a><a href="#/unit/acara">Unit (YouTube + Spotify)</a></nav>
+<main id="app"></main>
+
+<script src="../js/media.js"></script>
+<script src="../js/player.js"></script>
+<script>
+  /* ---- aset dummy tanpa file: foto SVG & nada WAV buatan ---- */
+  const ph = (bg, t) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="${bg}"/><text x="300" y="320" font-size="64" text-anchor="middle" fill="#4A2B2B" font-family="sans-serif">${t}</text></svg>`);
+  function wav(notes, dur) {
+    const sr = 8000, n = Math.floor(sr * dur), d = new Int16Array(n * notes.length);
+    notes.forEach((f, k) => { for (let i = 0; i < n; i++) d[k * n + i] = Math.sin(2 * Math.PI * f * i / sr) * Math.min(1, i / 200) * Math.max(0, 1 - i / n) * 9000; });
+    const b = new DataView(new ArrayBuffer(44 + d.length * 2)), s = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+    s(0, 'RIFF'); b.setUint32(4, 36 + d.length * 2, true); s(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+    b.setUint32(24, sr, true); b.setUint32(28, sr * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); s(36, 'data'); b.setUint32(40, d.length * 2, true);
+    d.forEach((v, i) => b.setInt16(44 + i * 2, v, true));
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  }
+  const C = [262, 330, 392, 523, 392, 330, 294, 349, 440, 349, 294, 262];
+  const music = wav(C, .45), voice = wav([392, 440, 494, 523, 494, 440, 392, 330, 349, 392, 440, 392, 349, 330, 294, 262], .4);
+
+  const PAGES = {
+    'unit/acara': { slug: 'acara', kind: 'unit', name: 'Divisi Acara', role: 'Unit',
+      heading: 'Terima kasih sudah bikin semuanya terasa mungkin',
+      body: 'Dari rapat jam sebelas malam sampai gladi resik yang basah kuyup, kalian selalu ada.\n\nGanti nomor lagu, gulung kabel, tenangin MC yang gugup. Semua itu terlihat kecil dari depan panggung, tapi kami tahu betapa besarnya.\n\nSampai ketemu di acara berikutnya, entah sebagai panitia atau sekadar penonton.',
+      photos: [{ src: ph('#FFD1D1', 'Gladi resik'), caption: 'Gladi resik, basah kuyup' }, { src: ph('#FFE3E1', 'Panggung'), caption: 'Sebelum lampu menyala' }],
+      video: { type: 'youtube', src: 'jNQXAC9IVRw' },
+      audio: { type: 'spotify', src: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT' },  // ganti dengan lagu sungguhan
+      music: { type: 'youtube', src: 'jNQXAC9IVRw' } },
+    'anggota/rani': { slug: 'rani', kind: 'member', name: 'Rani Putri', role: 'Sekretaris',
+      heading: 'Untuk teman seperjalanan',
+      body: 'Rani, catatan rapatmu selalu lebih rapi dari ingatan kami semua. Tanpa kamu, separuh keputusan kita sudah lupa entah ke mana.\n\nTerima kasih sudah sabar menagih laporan, sabar mendengar alasan, dan tetap tertawa di akhir hari.\nSemoga langkah berikutnya seringan tawamu.\n\nJangan hilang ya, kabari kalau sempat.',
+      photos: [{ src: ph('#FFD1D1', 'Rapat'), caption: 'Rapat yang berakhir tawa' }, { src: ph('#FFE3E1', 'Makan'), caption: 'Makan bareng setelah acara' },
+               { src: ph('#FF9494', 'Foto 3'), caption: 'Hari terakhir' }, { src: ph('#FFD1D1', 'Foto 4'), caption: 'Selfie yang burem' }],
+      video: null,
+      audio: { type: 'file', src: voice },
+      music: { type: 'file', src: music } }
+  };
+
+  const app = document.getElementById('app');
+  function route() {
+    const key = location.hash.replace(/^#\//, '') || 'anggota/rani';
+    const page = PAGES[key] || PAGES['anggota/rani'];
+    app.replaceChildren(window.renderPage(page));
+    Player.setTrack(page.music);
+    scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  route();
+  document.getElementById('go').addEventListener('click', () => {
+    Player.unlock();                       // di dalam ketukan: aman dari kebijakan autoplay
+    document.getElementById('enter').remove();
+  });
+</script>
+</body>
+</html>

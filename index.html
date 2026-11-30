@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFE3E1">
+  <title>Pesan Perpisahan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Oswald:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/shell.css">
+  <link rel="stylesheet" href="css/page.css">
+</head>
+<body>
+  <button id="enter" class="enter" type="button">
+    <span class="enter-title" id="enter-title">Pesan Perpisahan</span>
+    <span class="enter-owner" id="enter-owner"></span>
+    <span class="enter-cta" id="enter-cta">Ketuk untuk masuk</span>
+  </button>
+
+  <nav id="sidebar" class="sidebar" aria-label="Navigasi utama" inert></nav>
+  <main id="main" tabindex="-1" inert>
+    <div id="page"></div>
+  </main>
+
+  <noscript>Situs ini membutuhkan JavaScript untuk ditampilkan.</noscript>
+
+  <!-- Urutan penting: media.js -> player.js -> app.js. Path relatif agar jalan di GitHub Pages (termasuk subfolder repo). -->
+  <script src="js/media.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

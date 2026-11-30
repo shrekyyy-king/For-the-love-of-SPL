@@ -1,0 +1,167 @@
+/* shell.css — layar masuk, sidebar, home. Milik akun 1. */
+
+/* ---------- Layar masuk ---------- */
+.enter {
+  position: fixed; inset: 0; z-index: 100; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 2rem; border: 0; background: var(--bg); color: var(--ink);
+  text-align: center; cursor: pointer;
+  transition: opacity .9s var(--ease), transform .9s var(--ease), visibility 0s .9s;
+}
+.enter-title {
+  font: 400 clamp(3rem, 14vw, 8rem)/.95 var(--font-display);
+  text-wrap: balance; max-width: 14ch;
+}
+.enter-owner { margin-top: .8rem; font: 500 1.1rem var(--font-body); color: var(--ink-soft); }
+.enter-cta {
+  margin-top: 2.4rem; padding: .7rem 1.6rem;
+  border: 2px solid var(--accent); border-radius: 999px; background: var(--card);
+  font: 400 1.4rem var(--font-display); letter-spacing: .04em;
+  animation: breathe 3.2s ease-in-out infinite;
+}
+@keyframes breathe { 50% { box-shadow: 0 0 0 12px rgba(255, 148, 148, .25); } }
+
+body.is-entered .enter { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
+
+.sidebar, #main { transition: opacity .9s var(--ease) .35s; }
+body:not(.is-entered) .sidebar,
+body:not(.is-entered) #main { opacity: 0; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; z-index: 50; width: var(--rail);
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 1rem 0; background: var(--card); border-right: 2px solid var(--line);
+}
+.rail-btn {
+  position: relative; display: flex; justify-content: center; width: 100%;
+  margin: 0; padding: 1.1rem 0; border: 0; background: none; color: var(--ink);
+  font: inherit; text-decoration: none; cursor: pointer;
+  transition: background .25s var(--ease);
+}
+.rail-btn:hover { background: var(--line); }
+.rail-text {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 400 1.3rem/1 var(--font-display); letter-spacing: .06em; white-space: nowrap;
+}
+@media (min-width: 720px) { .rail-text { font-size: 1.9rem; } }
+
+.rail-btn::before {
+  content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 5px;
+  background: var(--accent); border-radius: 0 4px 4px 0;
+  transform: scaleY(0); transition: transform .35s var(--ease);
+}
+.rail-btn.is-active::before { transform: scaleY(1); }
+
+#player-slot { margin-top: auto; display: flex; justify-content: center; }
+
+.flyout {
+  position: fixed; top: 0; bottom: 0; left: var(--rail); z-index: 40; width: var(--flyout);
+  padding: 1.5rem 1rem; overflow-y: auto; background: var(--bg); border-right: 2px solid var(--line);
+  opacity: 0; visibility: hidden; transform: translateX(-14px);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s .3s;
+}
+.flyout.is-open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.flyout h2 { margin: 0 0 1rem .75rem; font: 400 1.7rem/1 var(--font-display); }
+.flyout ul { margin: 0; padding: 0; list-style: none; }
+.flyout a {
+  display: block; padding: .55rem .75rem; border-left: 4px solid transparent;
+  border-radius: var(--radius-sm); color: var(--ink); text-decoration: none;
+  font: 500 1rem/1.4 var(--font-body);
+}
+.flyout a small { display: block; font-weight: 400; font-size: .82rem; color: var(--ink-soft); }
+.flyout a:hover { background: var(--line); }
+.flyout a.is-active { background: var(--card); border-left-color: var(--accent); }
+
+.scrim {
+  position: fixed; inset: 0; z-index: 30; background: rgba(74, 43, 43, .18);
+  opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s;
+}
+.scrim.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+/* ---------- Main ---------- */
+#main { margin-left: var(--rail); min-height: 100dvh; }
+#main:focus { outline: none; }
+#page.is-in { animation: page-in .55s var(--ease) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- Home ---------- */
+.home { max-width: 1100px; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) 5rem; }
+.home h1 {
+  margin: 0 0 1.5rem; font: 400 clamp(3.2rem, 13vw, 8.5rem)/.92 var(--font-display);
+  text-wrap: balance;
+}
+.home h2 { margin: 0 0 1.4rem; font: 400 2rem/1 var(--font-display); }
+.home-hero { margin-bottom: 4.5rem; }
+.home-body { max-width: 34rem; }
+.home-body p { margin: 0 0 1em; white-space: pre-line; }
+
+.unit-row { display: grid; gap: 1.5rem; margin-bottom: 4.5rem; }
+@media (min-width: 720px) {
+  .unit-row { grid-template-columns: 1.15fr .85fr; align-items: start; }
+  .unit-card:nth-child(2) { margin-top: 2.5rem; }
+}
+.unit-card {
+  position: relative; display: block; padding: 1.8rem 1.5rem 1.9rem;
+  background: var(--card); border: 2px solid var(--line); border-radius: 4px 14px 6px 12px;
+  box-shadow: var(--shadow); color: var(--ink); text-decoration: none;
+  transform: rotate(var(--tilt, -1deg)); transition: transform .35s var(--ease);
+}
+.unit-card:nth-child(2) { --tilt: 1.2deg; }
+.unit-card::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 84px; height: 24px;
+  background: rgba(255, 209, 209, .85); transform: translateX(-50%) rotate(-3deg);
+}
+.unit-card:hover, .unit-card:focus-visible { transform: rotate(0) translateY(-4px); }
+.unit-name { display: block; font: 400 2.3rem/1 var(--font-display); }
+.unit-role { display: block; margin-top: .4rem; font: 500 .95rem/1.4 var(--font-body); color: var(--ink-soft); }
+.unit-snippet { display: block; margin-top: 1rem; font-size: 1rem; line-height: 1.6; }
+
+.member-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8rem 1rem;
+  margin: 0; padding: 0; list-style: none;
+}
+@media (min-width: 560px) { .member-grid { grid-template-columns: repeat(3, 1fr); gap: 2.2rem 1.5rem; } }
+.member-grid li:nth-child(3n+1) { --tilt: -2deg; }
+.member-grid li:nth-child(3n+2) { --tilt: 1.5deg; margin-top: 1.2rem; }
+.member-grid li:nth-child(3n)   { --tilt: -.8deg; }
+
+.member-polaroid {
+  display: block; padding: .6rem .6rem 0; background: var(--paper); border-radius: 3px;
+  box-shadow: var(--shadow); color: var(--ink); text-decoration: none;
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.member-polaroid:hover, .member-polaroid:focus-visible {
+  transform: rotate(0) translateY(-6px) scale(1.02); box-shadow: var(--shadow-lift);
+}
+.polaroid-img, .polaroid-ph { display: block; width: 100%; aspect-ratio: 1; background: var(--line); }
+.polaroid-img { object-fit: cover; }
+.polaroid-ph { display: grid; place-items: center; font: 400 4rem/1 var(--font-display); }
+.polaroid-cap { display: block; padding: .7rem .2rem .9rem; text-align: center; font: 400 1.4rem/1.1 var(--font-display); }
+.polaroid-cap small { display: block; margin-top: .25rem; font: 500 .8rem/1.3 var(--font-body); color: var(--ink-soft); }
+
+/* ---------- Media di home (komponen dari page.css dipakai ulang) ---------- */
+.home-media {
+  --pg-bg: var(--bg); --pg-card: var(--card); --pg-line: var(--line); --pg-accent: var(--accent);
+  --pg-ink: var(--ink); --pg-paper: var(--paper); --pg-display: var(--font-display);
+  --pg-body: var(--font-body); --pg-shadow: var(--shadow);
+}
+.home-hero.has-side { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 900px) { .home-hero.has-side { grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); } }
+.home-side { display: flex; flex-direction: column; align-items: center; gap: 34px; }
+@media (min-width: 900px) {
+  .home-side > :nth-child(odd) { align-self: flex-start; }
+  .home-side > :nth-child(even) { align-self: flex-end; }
+}
+.home-more {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 36px 28px; align-items: start; justify-items: center; margin-bottom: 4.5rem;
+}
+.home-more .vframe { grid-column: 1 / -1; width: min(100%, 720px); }
+
+/* ---------- Placeholder halaman (sementara, sampai page.css/media.js terpasang) ---------- */
+.ph-page { max-width: 38rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+.ph-page h1 { margin: 0; font: 400 clamp(2.8rem, 10vw, 5rem)/.95 var(--font-display); }
+.ph-page h2 { margin: 1.5rem 0 .75rem; font: 400 1.8rem/1.1 var(--font-display); }
+.ph-note { margin-top: 2rem; padding: .8rem 1rem; background: var(--card); border: 2px dashed var(--accent); border-radius: var(--radius-sm); font-size: .9rem; }

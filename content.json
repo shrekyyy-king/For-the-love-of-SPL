@@ -1,0 +1,246 @@
+{
+ "site": {
+  "title": "Pesan Perpisahan",
+  "owner": "Budi",
+  "enterText": "Buka pesannya"
+ },
+ "pages": [
+  {
+   "slug": "home",
+   "kind": "home",
+   "name": "Beranda",
+   "role": "",
+   "heading": "Sampai jumpa, dan terima kasih",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    },
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 2"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": {
+    "type": "spotify",
+    "src": "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT"
+   }
+  },
+  {
+   "slug": "unit-kreatif",
+   "kind": "unit",
+   "name": "Unit Kreatif",
+   "role": "",
+   "heading": "Untuk keluarga Unit Kreatif",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    },
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 2"
+    }
+   ],
+   "video": {
+    "type": "youtube",
+    "src": "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+   },
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "unit-operasional",
+   "kind": "unit",
+   "name": "Unit Operasional",
+   "role": "",
+   "heading": "Untuk keluarga Unit Operasional",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    },
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 2"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "dina",
+   "kind": "member",
+   "name": "Dina",
+   "role": "Ketua Tim",
+   "heading": "Untuk Dina",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    },
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 2"
+    }
+   ],
+   "video": null,
+   "audio": {
+    "type": "spotify",
+    "src": "https://open.spotify.com/episode/0Q86acNRm6V9GYx55SXKwf"
+   },
+   "music": null
+  },
+  {
+   "slug": "raka",
+   "kind": "member",
+   "name": "Raka",
+   "role": "Desainer",
+   "heading": "Untuk Raka",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "sari",
+   "kind": "member",
+   "name": "Sari",
+   "role": "Penulis",
+   "heading": "Untuk Sari",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "bima",
+   "kind": "member",
+   "name": "Bima",
+   "role": "Developer",
+   "heading": "Untuk Bima",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    },
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 2"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "laras",
+   "kind": "member",
+   "name": "Laras",
+   "role": "Koordinator",
+   "heading": "Untuk Laras",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "fajar",
+   "kind": "member",
+   "name": "Fajar",
+   "role": "Fotografer",
+   "heading": "Untuk Fajar",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "maya",
+   "kind": "member",
+   "name": "Maya",
+   "role": "Analis",
+   "heading": "Untuk Maya",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    },
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 2"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "gilang",
+   "kind": "member",
+   "name": "Gilang",
+   "role": "Operasional",
+   "heading": "Untuk Gilang",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  },
+  {
+   "slug": "nanda",
+   "kind": "member",
+   "name": "Nanda",
+   "role": "Staf Umum",
+   "heading": "Untuk Nanda",
+   "body": "Ini teks placeholder pesan perpisahan. Ganti dengan pesanmu sendiri lewat panel admin.\n\nPisahkan paragraf dengan satu baris kosong. Terima kasih untuk semua cerita, tawa, dan kerja bersama selama ini.",
+   "photos": [
+    {
+     "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23FFD1D1'/%3E%3C/svg%3E",
+     "caption": "Keterangan foto 1"
+    }
+   ],
+   "video": null,
+   "audio": null,
+   "music": null
+  }
+ ]
+}
